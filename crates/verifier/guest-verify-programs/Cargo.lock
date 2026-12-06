@@ -1147,14 +1147,16 @@ dependencies = [
 
 [[package]]
 name = "p3-challenger"
-version = "0.7.0"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d33cda6d6dadf1e541121a479589206b83877889d04a3e6a42610c834d348ed2"
+checksum = "92cccaed1c107ad279e76dfd10aa71cff1c1898eb282f406288ad556e65e5a8f"
 dependencies = [
- "p3-field 0.7.0",
- "p3-maybe-rayon 0.7.0",
- "p3-symmetric 0.7.0",
- "p3-util 0.7.0",
+ "p3-field 0.8.0",
+ "p3-keccak",
+ "p3-maybe-rayon 0.8.0",
+ "p3-symmetric 0.8.0",
+ "p3-util 0.8.0",
+ "thiserror 2.0.18",
  "tracing",
 ]
 
@@ -1201,16 +1203,16 @@ dependencies = [
 
 [[package]]
 name = "p3-field"
-version = "0.7.0"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f45f7364ae3aac1bd42e8dfec4aa76d1bc9087c4749649c893a671e386e96727"
+checksum = "b7cc6ecaf9cd198bb7d3b07eedf0c1524ca8fff07cffe8928785e302f45156cf"
 dependencies = [
  "itertools 0.15.0",
  "num-bigint 0.5.1",
- "p3-maybe-rayon 0.7.0",
- "p3-util 0.7.0",
+ "p3-maybe-rayon 0.8.0",
+ "p3-util 0.8.0",
  "paste",
- "rand 0.10.3",
+ "rand 0.10.4",
  "serde",
  "tracing",
 ]
@@ -1243,6 +1245,17 @@ dependencies = [
  "p3-field 0.3.2-succinct",
  "p3-matrix",
  "p3-util 0.3.2-succinct",
+]
+
+[[package]]
+name = "p3-keccak"
+version = "0.8.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "649a30fbdf0592023f0964563afc118a22c09eb7c214f87f7fd6ea9080930748"
+dependencies = [
+ "p3-symmetric 0.8.0",
+ "p3-util 0.8.0",
+ "tiny-keccak",
 ]
 
 [[package]]
@@ -1286,9 +1299,9 @@ dependencies = [
 
 [[package]]
 name = "p3-maybe-rayon"
-version = "0.7.0"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "486d6396b0d22274f862a6c5987bb25f9ea61b34f21b54c23a2ee53f2d8c20ea"
+checksum = "fe1d83295d958b3d098e11b7868ac35c866c9c0432ce5266b90f7844dad513de"
 
 [[package]]
 name = "p3-mds"
@@ -1349,14 +1362,15 @@ dependencies = [
 
 [[package]]
 name = "p3-symmetric"
-version = "0.7.0"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3335886a1e2bec45877e050f76e6bf7a1a77019111c5f599d8b41c5889a2ea1c"
+checksum = "cb7b7cc37b4f9592c57bfceabc737de757267b23ae956b2e648d24461f93fb42"
 dependencies = [
  "itertools 0.15.0",
- "p3-field 0.7.0",
- "p3-util 0.7.0",
+ "p3-field 0.8.0",
+ "p3-util 0.8.0",
  "serde",
+ "thiserror 2.0.18",
 ]
 
 [[package]]
@@ -1389,11 +1403,11 @@ dependencies = [
 
 [[package]]
 name = "p3-util"
-version = "0.7.0"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e020b468e9188da32310d8c876225e5183df105a1970368df97f8a76b85dcc5b"
+checksum = "b2deb6b0e30be32c696ab3cd443cc6f10b2ffce0faa31d37bd59e58789dd6df1"
 dependencies = [
- "p3-maybe-rayon 0.7.0",
+ "p3-maybe-rayon 0.8.0",
  "serde",
 ]
 
@@ -1532,9 +1546,9 @@ dependencies = [
 
 [[package]]
 name = "rand"
-version = "0.10.3"
+version = "0.10.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65c9fb96cbc91e3478eaae79a69fcd3f1ae4ad052e471fe6732fff548984b4af"
+checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
 dependencies = [
  "chacha20",
  "getrandom 0.4.3",
@@ -1824,7 +1838,7 @@ version = "6.0.2"
 dependencies = [
  "derive-where",
  "itertools 0.14.0",
- "rand 0.10.3",
+ "rand 0.10.4",
  "serde",
  "slop-algebra",
  "slop-alloc",
@@ -1862,7 +1876,7 @@ name = "slop-challenger"
 version = "6.0.2"
 dependencies = [
  "futures",
- "p3-challenger 0.7.0",
+ "p3-challenger 0.8.0",
  "serde",
  "slop-algebra",
  "slop-symmetric",
@@ -1917,7 +1931,7 @@ dependencies = [
  "futures",
  "itertools 0.14.0",
  "num_cpus",
- "rand 0.10.3",
+ "rand 0.10.4",
  "rayon",
  "serde",
  "slop-algebra",
@@ -2000,7 +2014,7 @@ dependencies = [
  "derive-where",
  "futures",
  "num_cpus",
- "rand 0.10.3",
+ "rand 0.10.4",
  "rayon",
  "serde",
  "slop-algebra",
@@ -2067,7 +2081,7 @@ dependencies = [
 name = "slop-symmetric"
 version = "6.0.2"
 dependencies = [
- "p3-symmetric 0.7.0",
+ "p3-symmetric 0.8.0",
 ]
 
 [[package]]
@@ -2077,7 +2091,7 @@ dependencies = [
  "arrayvec",
  "derive-where",
  "itertools 0.14.0",
- "rand 0.10.3",
+ "rand 0.10.4",
  "rayon",
  "serde",
  "slop-algebra",
@@ -2111,7 +2125,7 @@ dependencies = [
  "derive-where",
  "futures",
  "itertools 0.14.0",
- "rand 0.10.3",
+ "rand 0.10.4",
  "rayon",
  "serde",
  "slop-algebra",
@@ -2255,7 +2269,7 @@ name = "sp1-recursion-machine"
 version = "6.0.2"
 dependencies = [
  "itertools 0.14.0",
- "rand 0.10.3",
+ "rand 0.10.4",
  "slop-air",
  "slop-algebra",
  "slop-basefold",
@@ -2308,7 +2322,7 @@ dependencies = [
  "getrandom 0.3.4",
  "lazy_static",
  "libm",
- "rand 0.10.3",
+ "rand 0.10.4",
  "sha2",
  "sp1-lib",
  "sp1-primitives",
@@ -2469,6 +2483,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f60246a4944f24f6e018aa17cdeffb7818b76356965d03b07d6a9886e8962185"
 dependencies = [
  "cfg-if",
+]
+
+[[package]]
+name = "tiny-keccak"
+version = "2.0.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2c9d3793400a45f954c52e73d068316d76b6f4e36977e3fcebb13a2721e80237"
+dependencies = [
+ "crunchy",
 ]
 
 [[package]]
